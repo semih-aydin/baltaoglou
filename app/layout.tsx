@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { profileMeta, socialLinks } from "@/lib/profile-data";
 import "./globals.css";
 
 const geist = Geist({
@@ -8,23 +9,23 @@ const geist = Geist({
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://emrebaltaoglu.com"),
+  metadataBase: new URL(profileMeta.domain),
   alternates: {
     canonical: "/",
   },
-  title: "Emre Baltaoğlu — MotoGP Spikeri & Motorsporları Yorumcusu",
-  description:
-    "Emre Baltaoğlu'nun resmi web sitesi. Servus TV MotoGP Spikeri, Red Bull TV Yorumcusu, Diabolica & High Limit içerik üreticisi.",
+  title: profileMeta.title,
+  description: profileMeta.description,
   keywords: [
     "Emre Baltaoğlu",
     "MotoGP spiker",
+    "WorldSBK yorumcusu",
     "Formula 1 yorumcusu",
     "Servus TV",
     "Red Bull TV",
@@ -33,20 +34,19 @@ export const metadata: Metadata = {
     "Diabolica",
     "High Limit",
   ],
-  authors: [{ name: "Emre Baltaoğlu" }],
+  authors: [{ name: profileMeta.name }],
   openGraph: {
-    title: "Emre Baltaoğlu — MotoGP Spikeri & Motorsporları Yorumcusu",
-    description:
-      "Servus TV MotoGP Spikeri. Red Bull TV WorldSBK Yorumcusu. İçerik Üreticisi.",
-    url: "https://emrebaltaoglu.com",
-    siteName: "Emre Baltaoğlu",
+    title: profileMeta.title,
+    description: profileMeta.description,
+    url: profileMeta.domain,
+    siteName: profileMeta.name,
     locale: "tr_TR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Emre Baltaoğlu — MotoGP Spikeri",
-    description: "Servus TV MotoGP Spikeri & Motorsporları Yorumcusu.",
+    title: profileMeta.title,
+    description: profileMeta.description,
     creator: "@baltaoglou",
   },
 };
@@ -59,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${geist.variable} ${inter.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAFAFA] text-[#0A0A0A]">
         {/* JSON-LD Structured Data for Google SEO */}
@@ -69,30 +69,16 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": "Emre Baltaoğlu",
-              "url": "https://emrebaltaoglu.com",
-              "image": "https://emrebaltaoglu.com/baltaogluredbull.jpg",
-              "jobTitle": "MotoGP Spikeri & Motorsporları Yorumcusu",
-              "worksFor": [
-                {
-                  "@type": "Organization",
-                  "name": "Servus TV",
-                },
-                {
-                  "@type": "Organization",
-                  "name": "Socrates Dergi",
-                },
-                {
-                  "@type": "Organization",
-                  "name": "Rafine TV",
-                },
+              name: profileMeta.name,
+              url: profileMeta.domain,
+              image: `${profileMeta.domain}/emre-pp.jpg`,
+              jobTitle: profileMeta.jobTitle,
+              worksFor: [
+                { "@type": "Organization", name: "Socrates Dergi" },
+                { "@type": "Organization", name: "Rafine TV" },
+                { "@type": "Organization", name: "Diabolica" },
               ],
-              "sameAs": [
-                "https://x.com/baltaoglou",
-                "https://www.instagram.com/baltaoglou/",
-                "https://www.youtube.com/@BaltaogluEmre",
-                "https://www.linkedin.com/in/emre-baltaoglu-0b13b618b/",
-              ],
+              sameAs: socialLinks.map((s) => s.href),
             }),
           }}
         />

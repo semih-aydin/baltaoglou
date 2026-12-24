@@ -10,41 +10,30 @@ export default function CookiePolicy() {
       <div className="max-w-3xl mx-auto">
         <Link
           href="/"
-          className="text-xs font-bold uppercase tracking-widest text-[#2563EB] hover:text-[#0A0A0A] transition-colors duration-200"
+          className="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-widest text-[#1D4ED8] hover:text-[#0A0A0A] transition-colors duration-200"
         >
           ← Ana Sayfa
         </Link>
-        <h1 className="font-black text-4xl md:text-5xl tracking-tight leading-none mt-8 mb-4">
+        <h1 className="font-extrabold text-4xl md:text-5xl tracking-tight leading-none mt-6 mb-4">
           Çerez Politikası
         </h1>
-        <p className="text-xs text-[#71717A] font-mono tracking-widest uppercase mb-12">
-          Son Güncelleme: 29 Mayıs 2026
+        <p className="text-xs text-[#52525B] font-mono tracking-widest uppercase mb-12">
+          Son Güncelleme: 24 Aralık 2026
         </p>
 
         <div className="space-y-8 text-sm leading-relaxed text-[#3F3F46]">
           <section>
             <h2 className="text-lg font-bold text-[#0A0A0A] mb-3">1. Çerez (Cookie) Nedir?</h2>
             <p>
-              Çerezler, bir web sitesini ziyaret ettiğinizde cihazınıza (bilgisayar, akıllı telefon veya tablet) kaydedilen küçük metin dosyalarıdır. Çerezler, web sitesinin daha verimli çalışmasını sağlamak ve ziyaretçi tercihlerini hatırlamak amacıyla kullanılır.
+              Çerezler, bir web sitesini ziyaret ettiğinizde tarayıcınız tarafından cihazınıza kaydedilen küçük metin dosyalarıdır.
             </p>
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-[#0A0A0A] mb-3">2. Kullanılan Çerez Türleri</h2>
+            <h2 className="text-lg font-bold text-[#0A0A0A] mb-3">2. Sitede Çerez Kullanımı</h2>
             <p>
-              Sitemizde ziyaretçilerimizin gezinme kalitesini artırmak için aşağıdaki çerezler kullanılmaktadır:
+              Bu portfolyo web sitesi şu anda üçüncü taraf reklam, hedefleme veya analitik çerezi kullanmamaktadır. Yalnızca bağlantılara tıklayarak ulaştığınız harici platformlar (YouTube, Spotify, X, Instagram vb.) kendi çerez politikaları kapsamında çerez kullanabilir.
             </p>
-            <ul className="list-disc pl-5 mt-2 space-y-1">
-              <li>
-                <strong>Zorunlu Çerezler:</strong> Web sitesinin temel fonksiyonlarını yerine getirebilmesi için gerekli olan teknik çerezlerdir. Bunlar olmadan sitenin belirli kısımları düzgün çalışmayabilir.
-              </li>
-              <li>
-                <strong>Analitik Çerezler:</strong> Ziyaretçilerin web sitesini nasıl kullandığını (hangi sayfaların daha sık ziyaret edildiği, sitede kalma süresi vb.) anlamak amacıyla anonim gezinme verilerini kaydeden çerezlerdir.
-              </li>
-              <li>
-                <strong>Tercih Çerezleri:</strong> Varsa dil seçimi gibi tercihlerinizi sonraki ziyaretleriniz için hatırlayan işlevsel çerezlerdir.
-              </li>
-            </ul>
           </section>
 
           <section>

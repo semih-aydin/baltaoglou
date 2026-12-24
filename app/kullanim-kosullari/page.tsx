@@ -10,15 +10,15 @@ export default function TermsOfUse() {
       <div className="max-w-3xl mx-auto">
         <Link
           href="/"
-          className="text-xs font-bold uppercase tracking-widest text-[#2563EB] hover:text-[#0A0A0A] transition-colors duration-200"
+          className="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-widest text-[#1D4ED8] hover:text-[#0A0A0A] transition-colors duration-200"
         >
           ← Ana Sayfa
         </Link>
-        <h1 className="font-black text-4xl md:text-5xl tracking-tight leading-none mt-8 mb-4">
+        <h1 className="font-extrabold text-4xl md:text-5xl tracking-tight leading-none mt-6 mb-4">
           Kullanım Koşulları
         </h1>
-        <p className="text-xs text-[#71717A] font-mono tracking-widest uppercase mb-12">
-          Son Güncelleme: 29 Mayıs 2026
+        <p className="text-xs text-[#52525B] font-mono tracking-widest uppercase mb-12">
+          Son Güncelleme: 24 Aralık 2026
         </p>
 
         <div className="space-y-8 text-sm leading-relaxed text-[#3F3F46]">

@@ -1,77 +1,71 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import {
+  broadcastHighlightsRow1,
+  broadcastHighlightsRow2,
+  type BroadcastHighlight,
+} from "@/lib/profile-data";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-const row1 = [
-  { quote: "Motorsport Türkiye'de editör olduğunu öğrendiğim gayet mütevazi ve işinden anlayan bir genç.", source: "Ekşi Sözlük" },
-  { quote: "Diksiyonu ve anlatış tarzı, vurgu ve tonlamaları çok iyi. Motor sporlarında yüksek potansiyel.", source: "Ekşi Sözlük" },
-  { quote: "Twitter'da telsiz konuşmalarını Türkçe dublajlayarak, üstelik sıfır destek görerek başladı.", source: "Ekşi Sözlük" },
-  { quote: "Toprak'ın yarışlarında onun sesiyle izlemek bambaşka bir his. Tam yerinde bir seçim.", source: "Takipçi" },
-  { quote: "Servus TV'de Türkçe yorum alabilmek inanılmaz. Emre bu işi kesinlikle hak ediyor.", source: "Takipçi" },
-];
-
-const row2 = [
-  { quote: "Häkkinen röportajı Türk motor sporları medyasının en özel anlarından biriydi.", source: "Sektör" },
-  { quote: "Socrates GP, Türkiye'nin en iyi F1 podcastidir. Tartışmasız.", source: "Apple Podcasts" },
-  { quote: "High Limit'in ilk bölümünden beri takip ediyorum, her hafta daha iyi.", source: "İzleyici" },
-  { quote: "5 yıl Red Bull ile çalışmak çıtayı çok yükseltti — hâlâ daha yukarı çekiyor.", source: "Sektör" },
-  { quote: "Emre gibi birileri olmazsa Türk motor sporları medyası bu kadar ileri gidemezdi.", source: "Ekşi Sözlük" },
-];
-
 export default function Testimonials() {
-  return (
-    <section id="referanslar" className="py-24 md:py-32 overflow-hidden bg-white">
+  const doubledRow1 = [...broadcastHighlightsRow1, ...broadcastHighlightsRow1];
+  const doubledRow2 = [...broadcastHighlightsRow2, ...broadcastHighlightsRow2];
 
-      {/* Section header — left-aligned, no rule lines */}
+  return (
+    <section id="yayinlar" className="py-20 md:py-28 overflow-hidden bg-white">
+      {/* Section header */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE }}
+        transition={{ duration: 0.55, ease: EASE }}
         viewport={{ once: true }}
         className="px-6 md:px-12 lg:px-20 mb-14"
       >
-        <div className="max-w-6xl mx-auto flex items-end justify-between">
+        <div className="max-w-6xl mx-auto flex items-end justify-between gap-8">
           <div>
-            <p className="text-[10px] font-bold tracking-[0.3em] text-[#9CA3AF] uppercase mb-4">
-              Sektör Görüşleri
-            </p>
+            <p className="eyebrow mb-4">Yayın Ekosistemi</p>
             <h2
-              className="font-black text-[#0A0A0A] leading-[0.92] tracking-[-0.04em]"
-              style={{ fontSize: "clamp(2.8rem, 5.5vw, 5rem)" }}
+              className="font-extrabold text-[#0A0A0A] leading-[0.94] tracking-[-0.035em]"
+              style={{ fontSize: "clamp(2.6rem, 5.2vw, 4.75rem)" }}
             >
-              Söylenenler.
+              Seçme Yayınlar.
             </h2>
           </div>
           <div className="hidden md:block">
-            <p className="text-[#9CA3AF] text-xs max-w-[180px] text-right leading-relaxed">
-              Takipçilerden, Ekşi Sözlük'ten ve sektörden geri bildirimler.
+            <p className="text-[#52525B] text-xs max-w-[220px] text-right leading-relaxed">
+              Podcast bölümleri, canlı yayınlar ve resmi video kanallarına doğrudan bağlantılar.
             </p>
           </div>
         </div>
       </motion.div>
 
-      {/* Row 1 — scrolls left */}
+      {/* Row 1 — scrolls left seamlessly */}
       <div className="relative overflow-hidden mb-3">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-20 bg-gradient-to-r from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-20 bg-gradient-to-l from-white to-transparent z-10" />
         <div
           className="flex gap-3 animate-marquee"
-          style={{ width: "max-content", animationDuration: "32s" }}
+          style={{ width: "max-content", animationDuration: "38s" }}
         >
-          {row1.map((t, i) => (
-            <QuoteCard key={i} testimonial={t} variant="light" />
+          {doubledRow1.map((item, i) => (
+            <BroadcastCard key={`r1-${i}`} item={item} variant="light" />
           ))}
         </div>
       </div>
 
-      {/* Row 2 — scrolls right, dark */}
+      {/* Row 2 — scrolls right seamlessly, dark */}
       <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-20 bg-gradient-to-r from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-20 bg-gradient-to-l from-white to-transparent z-10" />
         <div
           className="flex gap-3 animate-marquee-reverse"
-          style={{ width: "max-content", animationDuration: "28s" }}
+          style={{ width: "max-content", animationDuration: "34s" }}
         >
-          {row2.map((t, i) => (
-            <QuoteCard key={i} testimonial={t} variant="dark" />
+          {doubledRow2.map((item, i) => (
+            <BroadcastCard key={`r2-${i}`} item={item} variant="dark" />
           ))}
         </div>
       </div>
@@ -79,43 +73,64 @@ export default function Testimonials() {
   );
 }
 
-function QuoteCard({
-  testimonial,
+function BroadcastCard({
+  item,
   variant,
 }: {
-  testimonial: { quote: string; source: string };
+  item: BroadcastHighlight;
   variant: "light" | "dark";
 }) {
   const isLight = variant === "light";
 
   return (
-    <div
-      className={`flex-shrink-0 w-72 md:w-80 rounded-xl px-6 py-5 border ${
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group flex-shrink-0 w-72 md:w-84 rounded-xl px-6 py-5 border transition-[border-color,background-color] duration-200 ${
         isLight
-          ? "bg-[#FAFAFA] border-[#E5E7EB]"
-          : "bg-[#0A0A0A] border-[#1F2937]"
+          ? "bg-[#FAFAFA] border-[#E4E4E7] hover:border-[#1D4ED8]/40 hover:bg-white"
+          : "bg-[#111111] border-[#27272A] hover:border-[#F87171]/40 hover:bg-[#161618]"
       }`}
     >
-      {/* Source tag */}
-      <div className="flex items-center gap-2 mb-3">
-        <div className={`w-1 h-1 rounded-full ${isLight ? "bg-[#2563EB]" : "bg-[#DC2626]"}`} />
-        <span
-          className={`text-[9px] font-bold tracking-[0.25em] uppercase ${
-            isLight ? "text-[#2563EB]" : "text-[#DC2626]"
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <div
+            className={`w-1.5 h-1.5 rounded-full ${
+              isLight ? "bg-[#1D4ED8]" : "bg-[#F87171]"
+            }`}
+          />
+          <span
+            className={`text-[11px] font-semibold tracking-[0.12em] uppercase ${
+              isLight ? "text-[#1D4ED8]" : "text-[#F87171]"
+            }`}
+          >
+            {item.platform}
+          </span>
+        </div>
+        <ArrowUpRight
+          className={`w-3.5 h-3.5 transition-colors ${
+            isLight
+              ? "text-[#71717A] group-hover:text-[#0A0A0A]"
+              : "text-white/40 group-hover:text-white"
           }`}
-        >
-          {testimonial.source}
-        </span>
+        />
       </div>
 
-      {/* Quote text */}
-      <p
-        className={`text-sm leading-[1.65] ${
-          isLight ? "text-[#374151]" : "text-white/70"
+      <h3
+        className={`text-sm font-bold leading-snug mb-1.5 ${
+          isLight ? "text-[#0A0A0A]" : "text-white"
         }`}
       >
-        &ldquo;{testimonial.quote}&rdquo;
+        {item.title}
+      </h3>
+      <p
+        className={`text-xs leading-relaxed ${
+          isLight ? "text-[#52525B]" : "text-[#A1A1AA]"
+        }`}
+      >
+        {item.subtitle}
       </p>
-    </div>
+    </a>
   );
 }

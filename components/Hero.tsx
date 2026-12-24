@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, type Variants } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useVelocity,
+  useMotionValue,
+  useAnimationFrame,
+  type Variants,
+} from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { heroData } from "@/lib/profile-data";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
-
-// Bottom ticker items
-const tickerItems = [
-  "Servus TV · MotoGP Spikeri",
-  "Red Bull TV · WorldSBK Yorumcusu",
-  "Toprak Razgatlıoğlu · Türkçe Yorum Sesi",
-  "Mika Häkkinen · Özel Röportaj",
-  "5 Yıl · Red Bull Türkiye",
-  "High Limit · Rafine TV",
-  "Socrates GP · Podcast Sunucusu",
-  "42K+ X (Twitter) · 47K+ Instagram",
-];
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -42,20 +40,16 @@ export default function Hero() {
         setVideoLoaded(true);
       };
 
-      // Add native event listeners to avoid React hydration race conditions
       video.addEventListener("loadeddata", handleVideoLoad);
       video.addEventListener("canplay", handleVideoLoad);
 
-      // If the video is already loaded from cache, trigger load state immediately
       if (video.readyState >= 2) {
         handleVideoLoad();
       }
 
-      // Explicitly trigger play to bypass browser autoplay policies
-      video.play().catch((err) => {
-        console.log("Autoplay blocked, retrying muted:", err);
+      video.play().catch(() => {
         video.muted = true;
-        video.play().catch((e) => console.error("Muted play blocked:", e));
+        video.play().catch(() => {});
       });
 
       return () => {
@@ -67,23 +61,20 @@ export default function Hero() {
 
   const wordVariants: Variants = {
     hidden: {},
-    visible: { transition: { staggerChildren: 0.06, delayChildren: 0.5 } },
+    visible: { transition: { staggerChildren: 0.035, delayChildren: 0.25 } },
   };
   const charVariant: Variants = {
-    hidden: { opacity: 0, y: 80, skewY: 4 },
+    hidden: { opacity: 0, y: 56 },
     visible: {
       opacity: 1,
       y: 0,
-      skewY: 0,
-      transition: { duration: 0.85, ease: EASE },
+      transition: { duration: 0.65, ease: EASE },
     },
   };
   const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
+    hidden: { opacity: 0, y: 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
   };
-
-  const allChars = "EMRE BALTAOĞLU".split("");
 
   return (
     <section
@@ -100,37 +91,29 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
+          poster="/baltaogluredbull.jpg"
           onLoadedData={() => setVideoLoaded(true)}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms] ${
+          className={`absolute inset-0 w-full h-full object-cover object-[58%_center] md:object-center transition-opacity duration-[1200ms] ${
             videoLoaded ? "opacity-100" : "opacity-0"
           }`}
         >
-          {/* Handbrake ultra-compressed lite scene pack (3.2MB) — loads instantly */}
           <source src="/Baltaoglouvideolitehandbrak.mp4" type="video/mp4" />
         </video>
-        {/* Fallback */}
         <div
-          className={`absolute inset-0 bg-[#050505] transition-opacity duration-[1500ms] ${
+          className={`absolute inset-0 bg-[#050505] transition-opacity duration-[1200ms] ${
             videoLoaded ? "opacity-0" : "opacity-100"
           }`}
         />
-        {/* Subtle high-tech telemetry grid overlay to mask compression artifacts */}
-        <div className="absolute inset-0 pointer-events-none opacity-30 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:20px_20px]" />
-        {/* Subtle horizontal scanline overlay */}
-        <div className="absolute inset-0 pointer-events-none opacity-15 bg-[linear-gradient(rgba(0,0,0,0.2)_50%,transparent_50%)] [background-size:100%_4px]" />
       </motion.div>
 
       {/* ── Overlay system ────────────────────────── */}
-      {/* Hard vignette from bottom — this is what gives it editorial feel */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-transparent z-10" />
-      {/* Sides */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/60 via-transparent to-transparent z-10" />
-      {/* Top */}
-      <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-[#050505]/40 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/75 via-[#050505]/25 to-transparent z-10" />
+      <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-[#050505]/50 to-transparent z-10" />
 
       {/* ── Main content ────────────────────────── */}
       <motion.div
-        className="relative z-20 h-full flex flex-col justify-end pb-32 md:pb-40 px-8 md:px-16 lg:px-20"
+        className="relative z-20 h-full flex flex-col justify-end pb-24 sm:pb-28 md:pb-36 px-6 sm:px-8 md:px-16 lg:px-20 lg:pr-44"
         style={{ y: smoothContentY, opacity }}
       >
         {/* Eyebrow */}
@@ -138,46 +121,43 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          transition={{ delay: 0.3 }}
-          className="flex items-center gap-3 mb-6"
+          transition={{ delay: 0.15 }}
+          className="flex items-center gap-3 mb-5"
         >
-          <div className="h-px w-8 bg-[#2563EB]" />
-          <span className="text-[#2563EB] text-[10px] font-bold tracking-[0.35em] uppercase">
-            Türkiye&apos;nin Motorsporları Sesi
+          <div className="h-px w-8 bg-[#3B82F6] flex-shrink-0" />
+          <span className="text-[#60A5FA] text-[11px] font-semibold tracking-[0.2em] uppercase">
+            {heroData.eyebrow}
           </span>
         </motion.div>
 
         {/* Massive left-aligned title */}
-        <h1 className="overflow-hidden mb-4">
+        <h1 className="overflow-hidden mb-5">
           <motion.div
             variants={wordVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col md:flex-row flex-wrap md:gap-x-[0.35em] gap-y-1"
+            className="flex flex-col lg:flex-row lg:flex-wrap lg:gap-x-[0.28em] gap-y-1"
+            style={{ fontSize: "clamp(2.5rem, 7.6vw, 7.75rem)" }}
             aria-label="Emre Baltaoğlu"
           >
-            {/* Word 1: EMRE */}
             <div className="flex flex-row">
               {"EMRE".split("").map((char, idx) => (
                 <motion.span
                   key={`emre-${idx}`}
                   variants={charVariant}
-                  className="inline-block text-white font-black leading-[0.88] tracking-[-0.02em] select-none"
-                  style={{ fontSize: "clamp(2.8rem, 9.5vw, 9.5rem)" }}
+                  className="inline-block text-white font-black leading-[0.92] tracking-[-0.025em] select-none"
                 >
                   {char}
                 </motion.span>
               ))}
             </div>
 
-            {/* Word 2: BALTAOĞLU */}
             <div className="flex flex-row">
               {"BALTAOĞLU".split("").map((char, idx) => (
                 <motion.span
                   key={`baltaoglu-${idx}`}
                   variants={charVariant}
-                  className="inline-block text-white font-black leading-[0.88] tracking-[-0.02em] select-none"
-                  style={{ fontSize: "clamp(2.8rem, 9.5vw, 9.5rem)" }}
+                  className="inline-block text-white font-black leading-[0.92] tracking-[-0.025em] select-none"
                 >
                   {char}
                 </motion.span>
@@ -191,20 +171,19 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          transition={{ delay: 1.3 }}
-          className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mb-8"
+          transition={{ delay: 0.7 }}
+          className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-x-5 sm:gap-y-1 mb-7"
         >
-          <span className="text-white/50 text-xs md:text-sm tracking-[0.12em] uppercase font-light">
-            Servus TV MotoGP Spikeri
-          </span>
-          <div className="hidden sm:block w-px h-3 bg-white/20" />
-          <span className="text-white/50 text-xs md:text-sm tracking-[0.12em] uppercase font-light">
-            Red Bull TV WorldSBK Yorumcusu
-          </span>
-          <div className="hidden sm:block w-px h-3 bg-white/20" />
-          <span className="text-white/50 text-xs md:text-sm tracking-[0.12em] uppercase font-light">
-            High Limit Sunucusu
-          </span>
+          {heroData.roles.map((role, idx) => (
+            <span key={role} className="flex items-center gap-5">
+              <span className="text-white/80 text-xs md:text-sm tracking-[0.06em] font-medium">
+                {role}
+              </span>
+              {idx < heroData.roles.length - 1 && (
+                <span className="hidden sm:inline-block w-px h-3.5 bg-white/25" aria-hidden="true" />
+              )}
+            </span>
+          ))}
         </motion.div>
 
         {/* CTAs */}
@@ -212,92 +191,113 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          transition={{ delay: 1.45 }}
-          className="flex items-center gap-4"
+          transition={{ delay: 0.85 }}
+          className="flex flex-wrap items-center gap-3 sm:gap-4"
         >
-          <motion.a
+          <a
             href="#iletisim"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="px-7 py-3 bg-[#2563EB] text-white text-xs font-bold tracking-[0.08em] uppercase rounded-full hover:bg-[#1d4ed8] transition-colors duration-200"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 sm:px-7 py-3 bg-[#2563EB] text-white text-xs font-semibold tracking-[0.06em] uppercase whitespace-nowrap rounded-full hover:bg-[#1d4ed8] active:scale-[0.98] transition-[background-color,transform] duration-200"
           >
             İletişime Geç
-          </motion.a>
-          <motion.a
+          </a>
+          <a
             href="#projeler"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="px-7 py-3 border border-white/20 text-white/70 text-xs font-bold tracking-[0.08em] uppercase rounded-full hover:border-white/40 hover:text-white transition-all duration-200"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 sm:px-7 py-3 border border-white/30 bg-[#050505]/40 backdrop-blur-sm text-white/90 text-xs font-semibold tracking-[0.06em] uppercase whitespace-nowrap rounded-full hover:border-white/60 hover:text-white active:scale-[0.98] transition-[border-color,color,transform] duration-200"
           >
             Projeleri Gör
-          </motion.a>
+          </a>
         </motion.div>
       </motion.div>
 
       {/* ── Right-side stats (desktop) ────────────── */}
       <motion.div
-        className="absolute right-10 bottom-36 z-20 hidden lg:flex flex-col gap-6 text-right"
-        initial={{ opacity: 0, x: 20 }}
+        className="absolute right-10 bottom-32 z-20 hidden lg:flex flex-col gap-6 text-right"
+        initial={{ opacity: 0, x: 16 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.6, duration: 0.7, ease: EASE }}
+        transition={{ delay: 0.95, duration: 0.6, ease: EASE }}
       >
-        {[
-          { val: "47K", label: "Instagram" },
-          { val: "42K", label: "X (Twitter)" },
-          { val: "5Y+", label: "Red Bull" },
-        ].map((s) => (
+        {heroData.stats.map((s) => (
           <div key={s.label}>
-            <div className="text-white text-2xl font-bold leading-none">{s.val}</div>
-            <div className="text-white/30 text-[10px] tracking-[0.2em] uppercase mt-1">{s.label}</div>
+            <div className="text-white text-2xl font-bold leading-none tabular-nums">{s.val}</div>
+            <div className="text-white/60 text-[11px] tracking-[0.14em] uppercase mt-1">{s.label}</div>
           </div>
         ))}
       </motion.div>
 
-      {/* ── Bottom ticker ─────────────────────────── */}
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/[0.06] bg-[#050505]/80 backdrop-blur-sm py-3 overflow-hidden"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 0.6 }}
-      >
-        <div
-          className="flex animate-marquee gap-0"
-          style={{ width: "max-content", animationDuration: "35s" }}
-        >
-          {tickerItems.map((item, i) => (
-            <span key={i} className="flex items-center gap-6 flex-shrink-0 px-6">
-              <span className="text-white/30 text-[10px] tracking-[0.2em] uppercase whitespace-nowrap">
-                {item}
-              </span>
-              <span className="text-[#2563EB]/40 text-[8px]">◆</span>
-            </span>
-          ))}
-        </div>
-      </motion.div>
+      {/* ── Bottom velocity-driven ticker ─────────── */}
+      <HeroVelocityTicker items={heroData.tickerItems} />
 
       {/* ── Scroll arrow ──────────────────────────── */}
       <motion.div
         className="absolute right-8 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 0.5 }}
+        transition={{ delay: 1.2, duration: 0.5 }}
       >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
-        >
-          <ArrowDown className="w-3.5 h-3.5 text-white/20" />
-        </motion.div>
+        <ArrowDown className="w-3.5 h-3.5 text-white/40" />
         <div
-          className="text-white/15 text-[9px] tracking-[0.3em] uppercase"
+          className="text-white/40 text-[10px] tracking-[0.25em] uppercase"
           style={{ writingMode: "vertical-rl" }}
         >
           Kaydır
         </div>
       </motion.div>
     </section>
+  );
+}
+
+function HeroVelocityTicker({ items }: { items: string[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 300 });
+  const velocityBoost = useTransform(smoothVelocity, [-1200, 0, 1200], [2.4, 0, 2.4]);
+  const [hovered, setHovered] = useState(false);
+
+  useAnimationFrame((_, delta) => {
+    if (hovered) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const track = trackRef.current;
+    if (!track) return;
+    const halfWidth = track.scrollWidth / 2;
+    if (halfWidth <= 0) return;
+
+    const speed = 38 + Math.abs(velocityBoost.get()) * 35;
+    let next = x.get() - (speed * delta) / 1000;
+    if (next <= -halfWidth) {
+      next += halfWidth;
+    }
+    x.set(next);
+  });
+
+  const doubled = [...items, ...items];
+
+  return (
+    <motion.div
+      className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-[#050505]/85 backdrop-blur-sm py-3 overflow-hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1.05, duration: 0.5 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <motion.div
+        ref={trackRef}
+        className="flex gap-0 will-change-transform"
+        style={{ x, width: "max-content" }}
+      >
+        {doubled.map((item, i) => (
+          <span key={i} className="flex items-center gap-6 flex-shrink-0 px-6">
+            <span className="text-white/65 text-[11px] tracking-[0.16em] uppercase whitespace-nowrap">
+              {item}
+            </span>
+            <span className="text-[#3B82F6]/70 text-[8px]">◆</span>
+          </span>
+        ))}
+      </motion.div>
+    </motion.div>
   );
 }

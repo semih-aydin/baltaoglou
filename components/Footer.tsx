@@ -1,9 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, ExternalLink, Music2 } from "lucide-react";
+import { Mail, ExternalLink, Copy, Check, Radio } from "lucide-react";
+import {
+  socialLinks,
+  footerQuickLinks,
+  profileMeta,
+  type SocialProfile,
+} from "@/lib/profile-data";
 
-/* ── Inline SVG brand icons (Lucide removed brand icons in v0.4+) ─────── */
 const XIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -11,7 +17,15 @@ const XIcon = ({ className }: { className?: string }) => (
 );
 
 const InstagramIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
@@ -42,200 +56,190 @@ const SpotifyIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const socials = [
-  {
-    name: "Twitter / X",
-    handle: "@baltaoglou",
-    Icon: XIcon,
-    href: "https://x.com/baltaoglou",
-    stat: "42.3K",
-  },
-  {
-    name: "Instagram",
-    handle: "@baltaoglou",
-    Icon: InstagramIcon,
-    href: "https://www.instagram.com/baltaoglou/",
-    stat: "47K",
-  },
-  {
-    name: "TikTok",
-    handle: "@baltaoglou",
-    Icon: TiktokIcon,
-    href: "https://www.tiktok.com/@baltaoglou",
-    stat: "420K ❤",
-  },
-  {
-    name: "YouTube",
-    handle: "@BaltaogluEmre",
-    Icon: YoutubeIcon,
-    href: "https://www.youtube.com/@BaltaogluEmre",
-    stat: "Aktif",
-  },
-  {
-    name: "Spotify",
-    handle: "Socrates GP",
-    Icon: SpotifyIcon,
-    href: "https://open.spotify.com/show/3TRf66y5fJZ02hkfvz4VWN",
-    stat: "Podcast",
-  },
-  {
-    name: "LinkedIn",
-    handle: "Emre Baltaoğlu",
-    Icon: LinkedinIcon,
-    href: "https://www.linkedin.com/in/emre-baltaoglu-0b13b618b/",
-    stat: "500+",
-  },
-];
+const KickIcon = ({ className }: { className?: string }) => (
+  <Radio className={className} />
+);
 
-const quickLinks = [
-  { label: "Hikâye", href: "#hikaye" },
-  { label: "Projeler", href: "#projeler" },
-  { label: "Kariyer", href: "#kariyer" },
-  { label: "Referanslar", href: "#referanslar" },
-];
+const iconBySocialId: Record<SocialProfile["id"], React.ComponentType<{ className?: string }>> = {
+  x: XIcon,
+  instagram: InstagramIcon,
+  tiktok: TiktokIcon,
+  youtube: YoutubeIcon,
+  kick: KickIcon,
+  spotify: SpotifyIcon,
+  linkedin: LinkedinIcon,
+};
 
 export default function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profileMeta.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard unavailable
+    }
+  };
+
   return (
     <footer id="iletisim" className="bg-[#0A0A0A] overflow-hidden">
       {/* Contact CTA band */}
-      <div className="border-b border-white/10 py-20 md:py-28 px-6 md:px-12 lg:px-20">
+      <div className="border-b border-white/10 py-20 md:py-24 px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true }}
-            className="flex flex-col md:flex-row items-start md:items-end justify-between gap-10"
+            className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8"
           >
             <div>
               <p className="eyebrow eyebrow-blue mb-5">İletişim</p>
               <h2
-                className="font-black text-white leading-[0.92] tracking-[-0.04em]"
-                style={{ fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
+                className="font-extrabold text-white leading-[0.94] tracking-[-0.035em]"
+                style={{ fontSize: "clamp(2.8rem, 6vw, 5.25rem)" }}
               >
                 Konuşalım.
               </h2>
-              <p className="text-[#52525B] text-base mt-4 max-w-sm leading-relaxed">
-                Yayın iş birliği, sponsorluk ya da içerik üretimi için doğrudan yaz.
-                Cevap süresi genellikle 24 saat.
+              <p className="text-[#A1A1AA] text-base mt-4 max-w-sm leading-relaxed">
+                Yayın iş birliği, sponsorluk ya da içerik üretimi için doğrudan yazabilirsiniz.
               </p>
             </div>
-            <motion.a
-              href="mailto:emrebaltaoglu1@gmail.com"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className="flex items-center gap-3 px-8 py-4 bg-[#2563EB] text-white font-semibold rounded-full text-sm hover:bg-[#1d4ed8] transition-colors duration-200 flex-shrink-0"
-            >
-              <Mail className="w-4 h-4" />
-              emrebaltaoglu1@gmail.com
-            </motion.a>
+
+            <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+              <a
+                href={`mailto:${profileMeta.email}`}
+                className="inline-flex items-center justify-center gap-3 min-h-[48px] px-7 py-3.5 bg-[#2563EB] text-white font-semibold rounded-full text-sm hover:bg-[#1d4ed8] active:scale-[0.98] transition-[background-color,transform] duration-200"
+              >
+                <Mail className="w-4 h-4" />
+                {profileMeta.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-xs font-semibold hover:bg-white/10 hover:border-white/30 transition-[background-color,border-color] duration-200"
+                aria-label="E-posta adresini kopyala"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#4ade80]" />
+                    <span>Kopyalandı</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Kopyala</span>
+                  </>
+                )}
+              </button>
+            </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Social links grid */}
-      <div className="py-16 px-6 md:px-12 lg:px-20 border-b border-white/10">
+      {/* Social links grid — 7 verified profiles */}
+      <div className="py-14 px-6 md:px-12 lg:px-20 border-b border-white/10">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
-          >
-            {socials.map((social, idx) => {
-              const { Icon } = social;
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5">
+            {socialLinks.map((social, idx) => {
+              const Icon = iconBySocialId[social.id];
               return (
                 <motion.a
-                  key={social.name}
+                  key={social.id}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: idx * 0.035, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   viewport={{ once: true }}
-                  whileHover={{ scale: 1.04, y: -3 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="group flex flex-col gap-3 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-[#2563EB]/40 transition-all duration-200"
+                  className="group flex flex-col gap-3 p-4 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-[#3B82F6]/50 transition-[background-color,border-color] duration-200"
                 >
                   <div className="flex items-center justify-between">
-                    <Icon className="w-5 h-5 text-white/60 group-hover:text-[#2563EB] transition-colors duration-200" />
-                    <ExternalLink className="w-3 h-3 text-white/20 group-hover:text-white/40 transition-colors duration-200" />
+                    <Icon className="w-5 h-5 text-white/75 group-hover:text-[#60A5FA] transition-colors duration-200" />
+                    <ExternalLink className="w-3.5 h-3.5 text-white/35 group-hover:text-white/70 transition-colors duration-200" />
                   </div>
                   <div>
-                    <div className="text-white font-bold text-[13px] md:text-sm tracking-tight truncate">{social.handle}</div>
-                    <div className="text-white/40 text-[10px] tracking-wide mt-0.5">{social.name}</div>
+                    <div className="text-white font-semibold text-xs sm:text-sm tracking-tight truncate">
+                      {social.handle}
+                    </div>
+                    <div className="text-[#A1A1AA] text-xs mt-0.5">{social.name}</div>
                   </div>
                 </motion.a>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Bottom bar with massive wordmark */}
       <div className="relative px-6 md:px-12 lg:px-20 pt-8 pb-8 overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          {/* Massive watermark wordmark */}
           <div className="overflow-hidden mb-6">
             <motion.div
-              initial={{ opacity: 0, y: "100%" }}
+              initial={{ opacity: 0, y: "50%" }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               viewport={{ once: true }}
-              className="text-white/[0.05] font-bold leading-none select-none tracking-tight"
+              className="text-white/[0.06] font-extrabold leading-none select-none tracking-tight"
               style={{ fontSize: "clamp(3rem, 12vw, 10rem)" }}
+              aria-hidden="true"
             >
-              BALTAOĞLU
+              {profileMeta.brandMark}
             </motion.div>
           </div>
 
-          {/* Bottom row — legal + nav + credits */}
-          <div className="border-t border-white/[0.06] pt-8 space-y-4">
-            {/* Nav links */}
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {quickLinks.map((link) => (
+          <div className="border-t border-white/10 pt-6 space-y-4">
+            <div className="flex flex-wrap gap-x-6 gap-y-1">
+              {footerQuickLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-white/25 text-xs hover:text-white/50 transition-colors duration-200"
+                  className="inline-flex items-center min-h-[44px] text-white/70 text-xs font-medium hover:text-white transition-colors duration-200"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
 
-            {/* Legal row */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/[0.04]">
-              <div className="flex flex-wrap gap-x-5 gap-y-1.5 items-center">
-                <p className="text-white/20 text-[11px]">
-                  © 2026 Emre Baltaoğlu. Tüm hakları saklıdır.
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-white/10">
+              <div className="flex flex-wrap gap-x-5 gap-y-1 items-center">
+                <p className="text-[#A1A1AA] text-xs">
+                  © 2026 {profileMeta.name}. Tüm hakları saklıdır.
                 </p>
-                <span className="text-white/10 hidden md:inline">·</span>
-                <a href="/gizlilik-politikasi" className="text-white/15 text-[11px] hover:text-white/35 transition-colors duration-200">
+                <span className="text-white/25 hidden md:inline">·</span>
+                <a
+                  href="/gizlilik-politikasi"
+                  className="inline-flex items-center min-h-[44px] text-white/60 text-xs hover:text-white transition-colors duration-200"
+                >
                   Gizlilik Politikası
                 </a>
-                <a href="/cerez-politikasi" className="text-white/15 text-[11px] hover:text-white/35 transition-colors duration-200">
+                <a
+                  href="/cerez-politikasi"
+                  className="inline-flex items-center min-h-[44px] text-white/60 text-xs hover:text-white transition-colors duration-200"
+                >
                   Çerez Politikası
                 </a>
-                <a href="/kullanim-kosullari" className="text-white/15 text-[11px] hover:text-white/35 transition-colors duration-200">
+                <a
+                  href="/kullanim-kosullari"
+                  className="inline-flex items-center min-h-[44px] text-white/60 text-xs hover:text-white transition-colors duration-200"
+                >
                   Kullanım Koşulları
                 </a>
               </div>
 
-              {/* Developer credit */}
               <a
                 href="https://www.semihaydin.dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 group flex-shrink-0"
+                className="inline-flex items-center min-h-[44px] gap-1.5 group flex-shrink-0"
               >
-                <span className="text-white/15 text-[11px] group-hover:text-white/35 transition-colors duration-200">
+                <span className="text-[#A1A1AA] text-xs group-hover:text-white transition-colors duration-200">
                   Developed by
                 </span>
-                <span className="text-white/25 text-[11px] font-semibold group-hover:text-[#2563EB] transition-colors duration-200">
+                <span className="text-white/85 text-xs font-semibold group-hover:text-[#60A5FA] transition-colors duration-200">
                   Semih Aydın
                 </span>
               </a>

@@ -44,7 +44,7 @@
   --radius-full: 999px;
 
   /* Easing */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ═══════════════════════════════════════════
@@ -65,7 +65,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
 }
 
 /* ═══════════════════════════════════════════
@@ -89,12 +95,12 @@ body {
 .animate-marquee:hover,
 .animate-marquee-reverse:hover { animation-play-state: paused; }
 
-/* Ping for live indicators */
-@keyframes ping {
-  75%, 100% { transform: scale(2); opacity: 0; }
-}
-.animate-ping {
-  animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
 }
 
 /* ═══════════════════════════════════════════
@@ -104,33 +110,34 @@ body {
 /* Display: çok büyük başlıklar için fluid sizing */
 .display-xl {
   font-size: clamp(3.5rem, 10vw, 9rem);
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
 }
 .display-lg {
   font-size: clamp(2.8rem, 6vw, 6rem);
-  font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
 }
 .display-md {
   font-size: clamp(2rem, 4vw, 4rem);
-  font-weight: 800;
-  line-height: 0.95;
+  font-weight: 700;
+  line-height: 0.98;
   letter-spacing: -0.03em;
 }
 
-/* Eyebrow labels */
+/* Eyebrow labels — accessible size & contrast */
 .eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #71717A;
+  color: #52525B;
 }
-.eyebrow-blue { color: #2563EB; }
-.eyebrow-red  { color: #DC2626; }
+.eyebrow-dark { color: #A1A1AA; }
+.eyebrow-blue { color: #60A5FA; }
+.eyebrow-red  { color: #F87171; }
 
 /* Body rhythm */
 .body-relaxed {

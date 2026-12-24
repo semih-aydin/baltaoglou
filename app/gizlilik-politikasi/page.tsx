@@ -10,15 +10,15 @@ export default function PrivacyPolicy() {
       <div className="max-w-3xl mx-auto">
         <Link
           href="/"
-          className="text-xs font-bold uppercase tracking-widest text-[#2563EB] hover:text-[#0A0A0A] transition-colors duration-200"
+          className="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-widest text-[#1D4ED8] hover:text-[#0A0A0A] transition-colors duration-200"
         >
           ← Ana Sayfa
         </Link>
-        <h1 className="font-black text-4xl md:text-5xl tracking-tight leading-none mt-8 mb-4">
+        <h1 className="font-extrabold text-4xl md:text-5xl tracking-tight leading-none mt-6 mb-4">
           Gizlilik Politikası
         </h1>
-        <p className="text-xs text-[#71717A] font-mono tracking-widest uppercase mb-12">
-          Son Güncelleme: 29 Mayıs 2026
+        <p className="text-xs text-[#52525B] font-mono tracking-widest uppercase mb-12">
+          Son Güncelleme: 24 Aralık 2026
         </p>
 
         <div className="space-y-8 text-sm leading-relaxed text-[#3F3F46]">
@@ -32,14 +32,14 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-lg font-bold text-[#0A0A0A] mb-3">2. Toplanan Veriler</h2>
             <p>
-              Bu web sitesi, doğrudan üyelik sistemi barındırmaz ve ziyaretçilerden zorunlu kişisel veri (isim, soyisim vb.) talep etmez. Ancak aşağıdaki durumlarda veri akışı gerçekleşebilir:
+              Bu web sitesi, doğrudan üyelik sistemi, form veya reklam/analitik takip kodu barındırmaz ve ziyaretçilerden zorunlu kişisel veri talep etmez. Ancak aşağıdaki durumlarda veri akışı gerçekleşebilir:
             </p>
             <ul className="list-disc pl-5 mt-2 space-y-1">
               <li>
                 <strong>İletişim Talepleri:</strong> Sitede yer alan e-posta adresi (emrebaltaoglu1@gmail.com) veya sosyal medya kanalları üzerinden bizimle iletişime geçtiğinizde, paylaştığınız e-posta adresi ve mesaj içeriği talebinize yanıt vermek amacıyla işlenir.
               </li>
               <li>
-                <strong>Analitik Veriler:</strong> Sitenin performansını analiz etmek ve kullanıcı deneyimini iyileştirmek amacıyla üçüncü taraf analitik araçlar (örneğin Google Analytics) kullanılabilir. Bu araçlar kişisel kimliğinizi açığa çıkarmayan anonim gezinme verilerini (IP adresi, tarayıcı türü, ziyaret edilen sayfalar) toplar.
+                <strong>Sunucu Günlükleri:</strong> Barındırma altyapısı tarafından güvenlik ve erişilebilirlik amacıyla standart teknik erişim kayıtları (IP adresi, tarayıcı bilgisi, erişim zamanı) kısa süreli işlenebilir.
               </li>
             </ul>
           </section>
