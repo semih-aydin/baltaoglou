@@ -112,7 +112,7 @@ export const heroData = {
   ],
   tickerItems: [
     "Servus TV · MotoGP Türkçe Anlatım",
-    "Red Bull TV · WorldSBK Yorumu",
+    "Red Bull TV · WorldSBK Spikerliği",
     "Socrates Dergi · Motor Sporları Yorumu",
     "High Limit · F1 & MotoGP Analiz",
     "Socrates GP · 2023 Spotify Podcast",
@@ -274,7 +274,7 @@ export const originPanels: OriginPanel[] = [
       type: "platforms",
       platforms: [
         { name: "Servus TV", role: "MotoGP Canlı Anlatım Spikeri", iconKey: "tv" },
-        { name: "Red Bull TV", role: "WorldSBK Canlı Yorumcusu", iconKey: "broadcast" },
+        { name: "Red Bull TV", role: "WorldSBK Canlı Yayın Spikeri", iconKey: "broadcast" },
         { name: "High Limit", role: "Rafine TV & YouTube Programı", iconKey: "mic" },
       ],
       stats: [
@@ -303,9 +303,9 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "redbull-tv",
     tag: "2025 Sezonu",
     title: "Red Bull TV",
-    subtitle: "WorldSBK Yorumcusu · Mart 2025 – Ekim 2025",
+    subtitle: "WorldSBK Spikeri · Mart 2025 – Ekim 2025",
     description:
-      "Toprak Razgatlıoğlu'nun WorldSBK şampiyonluk mücadelesinde Türkçe canlı yarış yorumu.",
+      "Toprak Razgatlıoğlu'nun WorldSBK şampiyonluk mücadelesinde Türkçe canlı yarış anlatımı.",
     accentColor: "#F87171",
     href: "https://www.redbull.com/int-en/redbull-tv",
     span: 2,
