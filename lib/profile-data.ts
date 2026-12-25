@@ -223,7 +223,7 @@ export const originPanels: OriginPanel[] = [
     leftContent: {
       eyebrow: "Motorsport Türkiye & Diabolica",
       headline: ["Profesyonel editörlükten", "kendi medyasına."],
-      body: "2019'da Motorsport.com Türkiye ekibine katılarak 2,5 yıl boyunca YouTube kanalındaki tüm içerikleri tek başına üretti. Ardından, motor sporları üzerine analizler sunan bağımsız dijital medya platformu Diabolica'yı hayata geçirdi.",
+      body: "2019'da Motorsport.com Türkiye ekibine katılarak YouTube kanalındaki tüm video içeriklerini tek başına üretti. Ardından, motor sporları üzerine analizler sunan bağımsız dijital medya platformu Diabolica'yı hayata geçirdi.",
     },
     rightContent: {
       type: "brand",
@@ -381,7 +381,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "motorsport-tr",
-    tag: "2019 – 2021 · 2,5 Yıl",
+    tag: "2019 – 2021",
     title: "Motorsport.com Türkiye",
     subtitle: "YouTube İçerik Üreticisi & Editör · Mart 2019 – 2021",
     description:
