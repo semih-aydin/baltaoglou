@@ -90,7 +90,7 @@ export default async function OpenGraphImage() {
                 letterSpacing: "-0.01em",
               }}
             >
-              MotoGP &amp; WorldSBK Spikeri · Socrates GP · High Limit · Diabolica
+              MotoGP &amp; WorldSBK Spikeri · Socrates Dergi · High Limit · Diabolica
             </div>
           </div>
         </div>

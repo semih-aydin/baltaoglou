@@ -1,7 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { profileMeta } from "@/lib/profile-data";
 
-export const metadata = {
-  title: "Gizlilik Politikası — Emre Baltaoğlu",
+export const metadata: Metadata = {
+  title: "Gizlilik Politikası",
+  description: `${profileMeta.name} resmi portfolyo web sitesi gizlilik politikası, sunucu günlükleri, iletişim verileri ve KVKK hakları hakkında bilgilendirme.`,
+  alternates: {
+    canonical: "/gizlilik-politikasi",
+  },
+  openGraph: {
+    title: `Gizlilik Politikası — ${profileMeta.name}`,
+    description: `${profileMeta.name} resmi web sitesi gizlilik politikası ve KVKK bilgilendirmesi.`,
+    url: `${profileMeta.domain}/gizlilik-politikasi`,
+    siteName: profileMeta.name,
+    locale: "tr_TR",
+    type: "website",
+  },
 };
 
 export default function PrivacyPolicy() {

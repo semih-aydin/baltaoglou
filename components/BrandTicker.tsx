@@ -17,7 +17,10 @@ export default function BrandTicker() {
       >
         {doubled.map((name, i) => (
           <div key={i} className="flex items-center flex-shrink-0">
-            <span className="text-[#71717A] text-xs font-bold tracking-[0.26em] uppercase px-6 whitespace-nowrap hover:text-white/80 transition-colors duration-200">
+            <span
+              lang="en"
+              className="text-[#71717A] text-xs font-bold tracking-[0.26em] uppercase px-6 whitespace-nowrap hover:text-white/80 transition-colors duration-200"
+            >
               {name}
             </span>
             <span className="text-[#3F3F46] text-[8px]">◆</span>

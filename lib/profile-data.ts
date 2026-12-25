@@ -23,7 +23,14 @@ export interface PortfolioProject {
   logoCircle?: boolean;
   logoFullBleed?: boolean;
   bgImage: string;
+  bgAlt: string;
   bgPosition?: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface BroadcastHighlight {
@@ -49,8 +56,38 @@ export const profileMeta = {
   linktree: "https://linktr.ee/emrebaltaoglu",
   title: "Emre Baltaoğlu — MotoGP & WorldSBK Spikeri, Motorsporları Yorumcusu",
   description:
-    "Emre Baltaoğlu'nun resmi web sitesi. MotoGP ve WorldSBK spikeri, Socrates GP, High Limit ve Diabolica içerik üreticisi.",
+    "Emre Baltaoğlu resmi web sitesi: Servus TV MotoGP Türkçe spikeri, Red Bull TV WorldSBK spikeri, Socrates Dergi, Rafine TV / High Limit yorumcusu ve Diabolica kurucusu.",
   jobTitle: "MotoGP & WorldSBK Spikeri, Motorsporları Yorumcusu",
+};
+
+export const seoData = {
+  lastUpdated: "2026-12-25",
+  alternateNames: ["baltaoglou", "Emre Baltaoglu", "Baltaoğlu"],
+  alumniOf: "Anadolu Üniversitesi",
+  knowsAbout: [
+    "MotoGP",
+    "WorldSBK",
+    "Formula 1",
+    "Toprak Razgatlıoğlu",
+    "Deniz Öncü",
+    "Motor Sporları Yayıncılığı",
+    "Canlı Yarış Spikerliği",
+    "Spor Podcast Yayıncılığı",
+  ],
+  keywords: [
+    "Emre Baltaoğlu",
+    "baltaoglou",
+    "MotoGP Türkçe spiker",
+    "WorldSBK spikeri",
+    "Formula 1 yorumcusu",
+    "Servus TV MotoGP Türkçe",
+    "Red Bull TV WorldSBK",
+    "Socrates Dergi motor sporları",
+    "Socrates GP podcast",
+    "Rafine TV High Limit",
+    "Diabolica motor sporları",
+    "motorsporları spikeri",
+  ],
 };
 
 export const navLinks = [
@@ -65,8 +102,8 @@ export const heroData = {
   eyebrow: "Türkiye'nin Motorsporları Sesi",
   roles: [
     "MotoGP & WorldSBK Spikeri",
-    "Socrates GP & High Limit",
-    "Diabolica Kurucusu",
+    "Socrates Dergi & High Limit",
+    "Motor Sporları Yorumcusu",
   ],
   stats: [
     { val: "47K", label: "Instagram" },
@@ -76,10 +113,10 @@ export const heroData = {
   tickerItems: [
     "Servus TV · MotoGP Türkçe Anlatım",
     "Red Bull TV · WorldSBK Yorumu",
-    "Toprak Razgatlıoğlu · Yarış Yayınları",
-    "Socrates GP · Spotify Podcast",
+    "Socrates Dergi · Motor Sporları Yorumu",
     "High Limit · F1 & MotoGP Analiz",
-    "Diabolica · Bağımsız Motor Sporları",
+    "Socrates GP · 2023 Spotify Podcast",
+    "Diabolica · 2023–2026 Dijital Medya",
     "5 Yıl · Red Bull Türkiye İş Birliği",
     "Kick & YouTube · Canlı Yayınlar",
   ],
@@ -91,6 +128,7 @@ export const brandStripItems = [
   "MOTOGP",
   "WORLDSBK",
   "DIABOLICA",
+  "SOCRATES DERGI",
   "SOCRATES GP",
   "HIGH LIMIT",
   "RED BULL TÜRKİYE",
@@ -103,7 +141,7 @@ export const brandStripItems = [
 export const aboutData = {
   quote: "10 yıldır sosyal medya içerisinde içerik üreticiliği yapıyorum.",
   quoteAttribution: "— Emre Baltaoğlu, LinkedIn",
-  bio: "Anadolu Üniversitesi mezunu. Kariyerine 2016'da YouTube videolarıyla başladı; Eylül 2018'den itibaren Twitter'da yaptığı Formula 1 telsiz dublajlarıyla geniş bir motorsporları topluluğuna ulaştı. Servus TV'de MotoGP spikerliği ve Red Bull TV'de WorldSBK yorumculuğu yaparak motor sporlarının Türkçe sesi oldu. Socrates Dergi, Rafine TV / High Limit ve kurucusu olduğu Diabolica bünyesinde yayıncılığını sürdürmektedir.",
+  bio: "Kariyerine 2016'da YouTube videolarıyla başladı; Eylül 2018'den itibaren Twitter'da yaptığı Formula 1 telsiz dublajlarıyla geniş bir motorsporları topluluğuna ulaştı. Servus TV'de MotoGP spikerliği ve Red Bull TV'de WorldSBK yorumculuğu yaparak motor sporlarının Türkçe sesi oldu. Socrates Dergi, Rafine TV / High Limit ve kurucusu olduğu Diabolica gibi mecralarda içerikler üretti.",
   photoCaption: "Red Bull Ring, Avusturya · Driving Experience",
   stats: [
     { value: 47, suffix: "K", label: "Instagram Takipçi", sublabel: "@baltaoglou" },
@@ -112,10 +150,11 @@ export const aboutData = {
     { value: 420, suffix: "K+", label: "TikTok Beğeni", sublabel: "@baltaoglou" },
   ],
   positions: [
-    { label: "Rafine TV", role: "High Limit Yorumcusu", active: true },
-    { label: "Socrates Dergi", role: "Socrates GP Yorumcusu", active: true },
-    { label: "Diabolica", role: "Kurucu", active: true },
-    { label: "Servus TV", role: "MotoGP Spikeri (2026)", active: false },
+    { label: "Rafine TV", role: "Motor sporları Yorumcusu", active: true },
+    { label: "Socrates Dergi", role: "Motor sporları Yorumcusu", active: true },
+    { label: "Diabolica", role: "Kurucu", active: false },
+    { label: "Servus TV", role: "MotoGP Spikeri", active: false },
+    { label: "Red Bull TV", role: "WorldSBK Spikeri", active: false },
   ],
 };
 
@@ -184,17 +223,17 @@ export const originPanels: OriginPanel[] = [
     leftContent: {
       eyebrow: "Motorsport Türkiye & Diabolica",
       headline: ["Profesyonel editörlükten", "kendi medyasına."],
-      body: "2019'da Motorsport.com Türkiye ekibine katılarak profesyonel haberciliğe adım attı. Ardından, motor sporları üzerine analizler sunan bağımsız dijital medya platformu Diabolica'yı hayata geçirdi.",
+      body: "2019'da Motorsport.com Türkiye ekibine katılarak 2,5 yıl boyunca YouTube kanalındaki tüm içerikleri tek başına üretti. Ardından, motor sporları üzerine analizler sunan bağımsız dijital medya platformu Diabolica'yı hayata geçirdi.",
     },
     rightContent: {
       type: "brand",
-      brandName: "DİABOLİCA",
-      brandSub: "Dijital Medya Platformu · Kurucu",
+      brandName: "DIABOLICA",
+      brandSub: "Dijital Medya Platformu · 2023 – 2026",
       description:
         "Formula 1, MotoGP ve WorldSBK odaklı analizler, yarış sonu sohbetleri ve güncel haber kurgularıyla bağımsız motor sporları yayını.",
       stats: [
-        { value: "Kurucu", label: "Diabolica Platformu" },
-        { value: "2+ Yıl", label: "Editörlük Deneyimi" },
+        { value: "2,5 Yıl", label: "Motorsport TR YouTube" },
+        { value: "2023–2026", label: "Diabolica Kuruculuğu" },
       ],
     },
   },
@@ -207,15 +246,15 @@ export const originPanels: OriginPanel[] = [
     leftContent: {
       eyebrow: "Red Bull & Socrates GP",
       headline: ["Sektör ortaklıkları", "ve podcast yayıncılığı."],
-      body: "Red Bull Türkiye ile 5 yıla yayılan içerik iş birliklerini sürdürdü. Socrates Dergi çatısı altında yorumculuğunu üstlendiği Socrates GP podcast'i ile Türkiye'nin önde gelen Formula 1 yayınlarından birine imza attı.",
+      body: "Red Bull Türkiye ile 5 yıla yayılan içerik iş birliklerini sürdürdü. Ağustos–Aralık 2023 döneminde Socrates Dergi çatısı altında yorumculuğunu üstlendiği Socrates GP podcast'i ile Formula 1 gündemini dinleyicilere taşıdı.",
     },
     rightContent: {
       type: "milestone",
       badge: "Spotify & Red Bull",
       title: "Socrates GP & Pist Deneyimi",
-      text: "Red Bull Ring'de Formula 4 pist deneyimi dahil marka iş birliklerinin yanında, Socrates Dergi bünyesinde düzenli Formula 1 yarış hafta sonu değerlendirmeleri sundu.",
+      text: "Red Bull Ring'de Formula 4 pist deneyimi dahil marka iş birliklerinin yanında, Ağustos–Aralık 2023 döneminde Socrates GP podcast'inde düzenli Formula 1 yarış hafta sonu değerlendirmeleri sundu.",
       stats: [
-        { value: "Spotify", label: "Socrates GP Podcast" },
+        { value: "Ağu–Ara 2023", label: "Socrates GP Podcast" },
         { value: "5 Yıl+", label: "Red Bull İş Birliği" },
       ],
     },
@@ -256,6 +295,7 @@ export const featureProject = {
   href: "https://www.servustv.com/sport/",
   logoSrc: "/servustv-logo-light.svg",
   bgImage: "/images/servus-motogp.jpg",
+  bgAlt: "Red Bull Ring pistinde MotoGP yarış startı — Servus TV Türkçe canlı anlatım",
 };
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -271,29 +311,31 @@ export const portfolioProjects: PortfolioProject[] = [
     span: 2,
     logoSrc: "/red-bull-tv-logo.svg",
     bgImage: "/images/redbull-wsbk.jpg",
+    bgAlt: "Toprak Razgatlıoğlu 2025 WorldSBK Fransa ayağında Türk bayrağıyla — Red Bull TV canlı yorumu",
     bgPosition: "center 35%",
   },
   {
     id: "diabolica",
-    tag: "Kurucu · Eyl 2023",
+    tag: "Kurucu · Eyl 2023 – Ağu 2026",
     title: "Diabolica",
-    subtitle: "YouTube & Podcast · Eylül 2023 – Günümüz",
+    subtitle: "YouTube & Podcast · Eylül 2023 – Ağustos 2026",
     description:
-      "Eylül 2023'te kurulan, Formula 1, MotoGP ve WorldSBK odaklı bağımsız analiz platformu.",
+      "Eylül 2023 – Ağustos 2026 döneminde Formula 1, MotoGP ve WorldSBK odaklı bağımsız analiz içerikleri üreten dijital platform.",
     accentColor: "#60A5FA",
     href: "https://www.youtube.com/@DiabolicaYT",
     span: 1,
     logoSrc: "/diabolica-logo.png",
     bgImage: "/images/diabolica-bg.jpg",
+    bgAlt: "Diabolica motor sporları stüdyosu ve yayın masası",
     bgPosition: "82% center",
   },
   {
     id: "socrates-gp",
-    tag: "Socrates Dergi",
+    tag: "2023 Sezonu",
     title: "Socrates GP",
-    subtitle: "F1 Yorumcusu · Mart 2026 – Günümüz",
+    subtitle: "F1 Podcast · Ağustos 2023 – Aralık 2023",
     description:
-      "Socrates Dergi çatısı altında hazırlanan Formula 1 yarış analiz podcast serisi.",
+      "Ağustos–Aralık 2023 döneminde Socrates Dergi çatısı altında hazırlanan Formula 1 yarış analiz podcast arşivi.",
     accentColor: "#F87171",
     href: "https://open.spotify.com/show/3TRf66y5fJZ02hkfvz4VWN",
     span: 1,
@@ -301,7 +343,25 @@ export const portfolioProjects: PortfolioProject[] = [
     logoFullBleed: true,
     logoCircle: true,
     bgImage: "/images/socrates-f1.jpg",
+    bgAlt: "Singapur gece yarışında Formula 1 aracı — Socrates GP podcast arşivi",
     bgPosition: "65% center",
+  },
+  {
+    id: "socrates-dergi",
+    tag: "2026 – Günümüz",
+    title: "Socrates Dergi",
+    subtitle: "Motor Sporları Yorumcusu · Mart 2026 – Günümüz",
+    description:
+      "Socrates Dergi bünyesinde Formula 1, MotoGP ve motor sporları üzerine video içerikleri ve yarış değerlendirmeleri.",
+    accentColor: "#F87171",
+    href: "https://www.youtube.com/@SocratesDergi",
+    span: 1,
+    logoSrc: "/socrateslogobg.jpg",
+    logoFullBleed: true,
+    logoCircle: true,
+    bgImage: "/images/socrates-dergi.jpg",
+    bgAlt: "Silverstone pistinde Formula 1 yarışı — Socrates Dergi motor sporları içerikleri",
+    bgPosition: "center 55%",
   },
   {
     id: "high-limit",
@@ -316,6 +376,7 @@ export const portfolioProjects: PortfolioProject[] = [
     logoSrc: "/rafinegraybg.jpg",
     logoFullBleed: true,
     bgImage: "/images/highlimit-wrc.jpg",
+    bgAlt: "WRC Sardunya Rallisi toprak etap geçişi — Rafine TV High Limit programı",
     bgPosition: "center 55%",
   },
 ];
@@ -329,16 +390,23 @@ export const broadcastHighlightsRow1: BroadcastHighlight[] = [
     accent: "blue",
   },
   {
-    platform: "Spotify · Socrates Dergi",
+    platform: "YouTube · Socrates Dergi",
+    title: "Socrates Dergi Motor Sporları Yayınları",
+    subtitle: "Mart 2026'dan bu yana güncel yarış değerlendirmeleri ve yorumlar",
+    href: "https://www.youtube.com/@SocratesDergi",
+    accent: "blue",
+  },
+  {
+    platform: "Spotify · Socrates GP",
     title: "Socrates GP Formula 1 Podcast Arşivi",
-    subtitle: "Yarış hafta sonu analizleri ve padok değerlendirmeleri",
+    subtitle: "Ağustos–Aralık 2023 dönemine ait F1 yarış analizi bölümleri",
     href: "https://open.spotify.com/show/3TRf66y5fJZ02hkfvz4VWN",
     accent: "blue",
   },
   {
     platform: "YouTube · Diabolica",
-    title: "Diabolica Resmi YouTube Kanalı",
-    subtitle: "F1, MotoGP ve WorldSBK bağımsız video analizleri",
+    title: "Diabolica Resmi YouTube Arşivi",
+    subtitle: "2023–2026 döneminde üretilen F1, MotoGP ve WorldSBK video analizleri",
     href: "https://www.youtube.com/@DiabolicaYT",
     accent: "blue",
   },
@@ -398,7 +466,7 @@ export const careerTimeline: CareerMilestone[] = [
     month: "Mart",
     title: "Motorsport.com Türkiye",
     description:
-      "Motorsport.com Türkiye bünyesinde içerik üreticisi ve editör olarak profesyonel motor sporları medyasına katıldı. (Mart 2019 – Haziran 2021)",
+      "Motorsport.com Türkiye bünyesinde içerik üreticisi ve editör olarak yer aldı; 2,5 yıl boyunca YouTube kanalındaki tüm video içeriklerini tek başına üretti. (Mart 2019 – 2021)",
     accent: "#52525B",
     size: "sm",
     category: "Medya & Podcast",
@@ -435,10 +503,10 @@ export const careerTimeline: CareerMilestone[] = [
   },
   {
     year: "2023",
-    month: "Temmuz",
-    title: "Socrates Dergi — Yorumculuk",
+    month: "Ağustos",
+    title: "Socrates Dergi — Socrates GP",
     description:
-      "Socrates Dergi platformuna konuk yorumcu olarak katılarak Formula 1 ve motor sporları analizleri sundu. (Temmuz 2023 – Aralık 2023)",
+      "Socrates Dergi çatısı altında yayınlanan Socrates GP podcast serisinde Formula 1 yarış analizleri sundu. (Ağustos 2023 – Aralık 2023)",
     accent: "#DC2626",
     size: "sm",
     category: "Medya & Podcast",
@@ -448,7 +516,7 @@ export const careerTimeline: CareerMilestone[] = [
     month: "Eylül",
     title: "Diabolica'nın Kuruluşu",
     description:
-      "Formula 1, MotoGP ve WorldSBK odaklı yayınlar yapan bağımsız dijital medya platformu Diabolica'yı kurdu. (Eylül 2023 – Devam Ediyor)",
+      "Formula 1, MotoGP ve WorldSBK odaklı yayınlar yapan bağımsız dijital medya platformu Diabolica'yı kurdu ve Ağustos 2026'ya kadar yönetti. (Eylül 2023 – Ağustos 2026)",
     accent: "#2563EB",
     size: "lg",
     category: "Medya & Podcast",
@@ -458,7 +526,7 @@ export const careerTimeline: CareerMilestone[] = [
     month: "Mart",
     title: "Red Bull TV",
     description:
-      "Red Bull TV WorldSBK Türkçe yorumcusu olarak milli sporcu Toprak Razgatlıoğlu'nun yarışlarını canlı anlattı. (Mart 2025 – Ekim 2025)",
+      "Red Bull TV WorldSBK Türkçe spikeri olarak milli sporcu Toprak Razgatlıoğlu'nun yarışlarını canlı anlattı. (Mart 2025 – Ekim 2025)",
     accent: "#DC2626",
     size: "md",
     category: "Yayıncılık",
@@ -476,9 +544,9 @@ export const careerTimeline: CareerMilestone[] = [
   {
     year: "2026",
     month: "Mart",
-    title: "Socrates Dergi — İçerik Üreticisi",
+    title: "Socrates Dergi — Motor Sporları Yorumcusu",
     description:
-      "Socrates Dergi bünyesinde içerik üreticisi olarak çalışmaya başladı ve Socrates GP podcast serisinin yorumcularından biri oldu. (Mart 2026 – Devam Ediyor)",
+      "Socrates Dergi bünyesinde içerik üreticisi ve motor sporları yorumcusu olarak güncel yarış değerlendirmeleri sunmaktadır. (Mart 2026 – Devam Ediyor)",
     accent: "#DC2626",
     size: "md",
     category: "Medya & Podcast",
@@ -505,9 +573,43 @@ export const socialLinks: SocialProfile[] = [
   { id: "linkedin", name: "LinkedIn", handle: "Emre Baltaoğlu", href: "https://www.linkedin.com/in/emre-baltaoglu-0b13b618b/" },
 ];
 
+export const faqItems: FaqItem[] = [
+  {
+    id: "emre-baltaoglu-kimdir",
+    question: "Emre Baltaoğlu kimdir?",
+    answer:
+      "Emre Baltaoğlu; Servus TV'de MotoGP spikerliği ve Red Bull TV'de WorldSBK yorumculuğu yapmış, Anadolu Üniversitesi mezunu Türk motorsporları yayıncısı ve içerik üreticisidir. 2016'da YouTube ile başladığı dijital kariyerinde Motorsport.com Türkiye YouTube kanalında 2,5 yıl boyunca tüm içerikleri tek başına üretti; Eylül 2023–Ağustos 2026 arasında Diabolica'yı yönetti ve aktif olarak Socrates Dergi ile Rafine TV bünyesinde yorumculuk yapmaktadır.",
+  },
+  {
+    id: "hangi-kanallar-ve-programlar",
+    question: "Emre Baltaoğlu hangi TV kanalları ve programlarda yer aldı?",
+    answer:
+      "2025 sezonunda (Mart–Ekim 2025) Red Bull TV'de Toprak Razgatlıoğlu'nun WorldSBK yarışlarını Türkçe anlattı. Şubat–Mayıs 2026 döneminde Avusturya merkezli Servus TV'de MotoGP Türkçe spikerliği yaptı. Ağustos–Aralık 2023 döneminde Socrates GP podcast'inde yer aldı; Mart 2026'dan bu yana Socrates Dergi'de motor sporları yorumculuğu, Mayıs 2026'dan itibaren de Rafine TV'de Kubilay Vergili ile High Limit programını sürdürmektedir.",
+  },
+  {
+    id: "socrates-gp-ve-high-limit-nereden-izlenir",
+    question: "Socrates Dergi, High Limit ve Socrates GP yayınlarını nereden takip edebilirim?",
+    answer:
+      "Güncel Socrates Dergi motor sporları içerikleri @SocratesDergi YouTube kanalında, Kubilay Vergili ile hazırlanan High Limit programı ise Rafine TV YouTube kanalında yayınlanmaktadır. Ağustos–Aralık 2023 dönemine ait Socrates GP Formula 1 podcast arşivine Spotify üzerinden ulaşılabilir.",
+  },
+  {
+    id: "diabolica-nedir",
+    question: "Diabolica nedir ve hangi dönemde yönetildi?",
+    answer:
+      "Diabolica, Eylül 2023'te Emre Baltaoğlu tarafından kurulan ve Ağustos 2026'ya kadar yönetilen bağımsız dijital motor sporları medya platformudur. Formula 1, MotoGP ve WorldSBK başlıklarında yarış sonu değerlendirmeleri ve analiz içerikleri YouTube (@DiabolicaYT) ile Instagram (@dia8olica) üzerinden paylaşılmıştır.",
+  },
+  {
+    id: "sosyal-medya-ve-iletisim",
+    question: "Canlı yayınlar, sosyal medya ve iş birliği iletişimi nasıl yapılır?",
+    answer:
+      "Emre Baltaoğlu canlı yayınlarını Kick (kick.com/emrebaltaoglu) ve YouTube (@BaltaogluEmre) üzerinden sürdürmekte; günlük paylaşımlarını X, Instagram ve TikTok'ta @baltaoglou kullanıcı adıyla yapmaktadır. Yayın, medya ve sponsorluk teklifleri için doğrudan emrebaltaoglu1@gmail.com adresinden iletişime geçilebilir.",
+  },
+];
+
 export const footerQuickLinks = [
   { label: "Hikâye", href: "#hikaye" },
   { label: "Projeler", href: "#projeler" },
   { label: "Yayınlar", href: "#yayinlar" },
   { label: "Kariyer", href: "#kariyer" },
+  { label: "Merak Edilenler", href: "#sss" },
 ];

@@ -1,7 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { profileMeta } from "@/lib/profile-data";
 
-export const metadata = {
-  title: "Kullanım Koşulları — Emre Baltaoğlu",
+export const metadata: Metadata = {
+  title: "Kullanım Koşulları",
+  description: `${profileMeta.name} resmi portfolyo web sitesi kullanım koşulları, fikri mülkiyet hakları ve sorumluluk sınırları hakkında bilgilendirme.`,
+  alternates: {
+    canonical: "/kullanim-kosullari",
+  },
+  openGraph: {
+    title: `Kullanım Koşulları — ${profileMeta.name}`,
+    description: `${profileMeta.name} resmi web sitesi kullanım koşulları.`,
+    url: `${profileMeta.domain}/kullanim-kosullari`,
+    siteName: profileMeta.name,
+    locale: "tr_TR",
+    type: "website",
+  },
 };
 
 export default function TermsOfUse() {

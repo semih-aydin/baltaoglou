@@ -59,7 +59,7 @@ export default function About() {
               >
                 <Image
                   src="/emre-pp.jpg"
-                  alt="Emre Baltaoğlu"
+                  alt="Emre Baltaoğlu — MotoGP ve WorldSBK spikeri, motorsporları yorumcusu"
                   fill
                   sizes="(max-width: 768px) 100vw, 320px"
                   className="object-cover object-top"
@@ -78,7 +78,7 @@ export default function About() {
             >
               &ldquo;{aboutData.quote}&rdquo;
             </blockquote>
-            <p className="text-[#A1A1AA] text-xs tracking-[0.14em] uppercase mt-3">
+            <p className="text-[#A1A1AA] text-xs tracking-[0.08em] mt-3">
               {aboutData.quoteAttribution}
             </p>
           </div>
@@ -90,6 +90,7 @@ export default function About() {
                 href={profileMeta.linktree}
                 target="_blank"
                 rel="noopener noreferrer"
+                lang="en"
                 className="inline-flex items-center min-h-[44px] text-xs font-semibold tracking-[0.12em] uppercase text-[#60A5FA] hover:text-white transition-colors duration-200 underline underline-offset-4 decoration-[#60A5FA]/40 hover:decoration-white/50"
               >
                 Linktree →

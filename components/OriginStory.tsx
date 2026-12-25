@@ -15,6 +15,18 @@ const iconMap = {
   mic: Mic2,
 };
 
+function renderBrandText(text: string) {
+  return text.split(/(Diabolica|High Limit|LinkedIn)/g).map((part, idx) =>
+    part === "Diabolica" || part === "High Limit" || part === "LinkedIn" ? (
+      <span key={idx} lang="en">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function OriginStory() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -134,7 +146,7 @@ export default function OriginStory() {
               </div>
 
               <div>
-                <p className="eyebrow mb-2">{panel.leftContent.eyebrow}</p>
+                <p className="eyebrow mb-2">{renderBrandText(panel.leftContent.eyebrow)}</p>
                 <h3 className="font-extrabold text-2xl text-[#0A0A0A] tracking-tight leading-tight mb-3">
                   {panel.leftContent.headline.join(" ")}
                 </h3>
@@ -182,7 +194,7 @@ function Panel({ panel }: { panel: OriginPanel }) {
             </span>
           </div>
 
-          <p className="eyebrow mb-4">{leftContent.eyebrow}</p>
+          <p className="eyebrow mb-4">{renderBrandText(leftContent.eyebrow)}</p>
 
           <h2
             className="font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0A0A0A] mb-5"
@@ -234,7 +246,7 @@ function RightContent({ panel }: { panel: OriginPanel }) {
               <div className="text-xl font-bold tracking-tight mb-0.5" style={{ color: accentColor }}>
                 {s.value}
               </div>
-              <div className="eyebrow">{s.label}</div>
+              <div className="eyebrow">{renderBrandText(s.label)}</div>
             </div>
           ))}
         </div>
@@ -274,7 +286,7 @@ function RightContent({ panel }: { panel: OriginPanel }) {
               <div className="text-xl font-bold tracking-tight mb-0.5" style={{ color: accentColor }}>
                 {s.value}
               </div>
-              <div className="eyebrow">{s.label}</div>
+              <div className="eyebrow">{renderBrandText(s.label)}</div>
             </div>
           ))}
         </div>

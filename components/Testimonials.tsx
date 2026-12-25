@@ -101,7 +101,7 @@ function BroadcastCard({
             }`}
           />
           <span
-            className={`text-[11px] font-semibold tracking-[0.12em] uppercase ${
+            className={`text-[11px] font-semibold tracking-[0.06em] ${
               isLight ? "text-[#1D4ED8]" : "text-[#F87171]"
             }`}
           >

@@ -1,7 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { profileMeta } from "@/lib/profile-data";
 
-export const metadata = {
-  title: "Çerez Politikası — Emre Baltaoğlu",
+export const metadata: Metadata = {
+  title: "Çerez Politikası",
+  description: `${profileMeta.name} resmi web sitesi çerez kullanımı, harici platform bağlantıları ve tarayıcı çerez kontrolü bilgilendirmesi.`,
+  alternates: {
+    canonical: "/cerez-politikasi",
+  },
+  openGraph: {
+    title: `Çerez Politikası — ${profileMeta.name}`,
+    description: `${profileMeta.name} resmi web sitesi çerez politikası bilgilendirmesi.`,
+    url: `${profileMeta.domain}/cerez-politikasi`,
+    siteName: profileMeta.name,
+    locale: "tr_TR",
+    type: "website",
+  },
 };
 
 export default function CookiePolicy() {

@@ -44,8 +44,8 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Bento Row 3 (2 Cards: High Limit + Metrics) */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Bento Row 3 (Socrates Dergi + High Limit + Metrics) */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {portfolioProjects.slice(3).map((project, idx) => (
             <ProjectCard key={project.id} project={project} index={idx + 4} />
           ))}
@@ -56,7 +56,7 @@ export default function Portfolio() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15, ease: EASE }}
             viewport={{ once: true }}
-            className="rounded-2xl border border-white/10 bg-[#111111] p-8 flex flex-col justify-between min-h-[260px]"
+            className="rounded-2xl border border-white/10 bg-[#111111] p-8 flex flex-col justify-between min-h-[260px] md:col-span-2 lg:col-span-1"
           >
             <div>
               <p className="eyebrow eyebrow-dark mb-6">2016 — 2026 Metrikler</p>
@@ -104,7 +104,7 @@ function FeatureCard() {
       <div className="absolute inset-0 z-0">
         <Image
           src={featureProject.bgImage}
-          alt="MotoGP Yarış Arka Planı"
+          alt={featureProject.bgAlt}
           fill
           sizes="(max-width: 1200px) 100vw, 1152px"
           className="object-cover object-[70%_88%] opacity-35 group-hover:scale-[1.02] transition-transform duration-500 ease-out"
@@ -128,7 +128,7 @@ function FeatureCard() {
         <div className="w-28 h-12 rounded-xl overflow-hidden border border-white/15 bg-[#18181B]/90 backdrop-blur-md flex items-center justify-center p-2">
           <Image
             src={featureProject.logoSrc}
-            alt={featureProject.title}
+            alt={`${featureProject.title} logosu`}
             width={100}
             height={36}
             className="object-contain w-full h-full"
@@ -183,7 +183,7 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
       <div className="absolute inset-0 z-0">
         <Image
           src={project.bgImage}
-          alt={`${project.title} Arka Plan`}
+          alt={project.bgAlt}
           fill
           sizes="(max-width: 768px) 100vw, 560px"
           className="object-cover opacity-22 group-hover:scale-[1.03] transition-transform duration-500 ease-out"
@@ -201,7 +201,7 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
         >
           <Image
             src={project.logoSrc}
-            alt={project.title}
+            alt={`${project.title} logosu`}
             width={project.id === "diabolica" ? 96 : 48}
             height={48}
             className={`${project.logoFullBleed ? "object-cover" : "object-contain"} w-full h-full`}
@@ -213,7 +213,7 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
       {/* Bottom Content Row */}
       <div className="relative z-20 mt-8">
         <p
-          className="text-[11px] font-semibold tracking-[0.16em] uppercase mb-2"
+          className="text-[11px] font-semibold tracking-[0.08em] mb-2"
           style={{ color: project.accentColor }}
         >
           {project.tag}

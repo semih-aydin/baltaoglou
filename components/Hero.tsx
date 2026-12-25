@@ -131,14 +131,13 @@ export default function Hero() {
         </motion.div>
 
         {/* Massive left-aligned title */}
-        <h1 className="overflow-hidden mb-5">
+        <h1 className="overflow-hidden mb-5" aria-label="Emre Baltaoğlu">
           <motion.div
             variants={wordVariants}
             initial="hidden"
             animate="visible"
             className="flex flex-col lg:flex-row lg:flex-wrap lg:gap-x-[0.28em] gap-y-1"
             style={{ fontSize: "clamp(2.5rem, 7.6vw, 7.75rem)" }}
-            aria-label="Emre Baltaoğlu"
           >
             <div className="flex flex-row">
               {"EMRE".split("").map((char, idx) => (
@@ -151,7 +150,7 @@ export default function Hero() {
                 </motion.span>
               ))}
             </div>
-
+            {" "}
             <div className="flex flex-row">
               {"BALTAOĞLU".split("").map((char, idx) => (
                 <motion.span
