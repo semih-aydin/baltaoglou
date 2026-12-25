@@ -19,7 +19,7 @@ export interface PortfolioProject {
   accentColor: string;
   href: string;
   span: 1 | 2;
-  logoSrc: string;
+  logoSrc?: string;
   logoCircle?: boolean;
   logoFullBleed?: boolean;
   bgImage: string;
@@ -367,7 +367,7 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "high-limit",
     tag: "Rafine TV · 2026",
     title: "High Limit",
-    subtitle: "Program Yorumcusu · Mayıs 2026 – Günümüz",
+    subtitle: "Motor Sporları Yorumcusu · Mayıs 2026 – Günümüz",
     description:
       "Kubilay Vergili ile F1, MotoGP, WorldSBK ve Türk pilotları ele alan haftalık motor sporları programı.",
     accentColor: "#60A5FA",
@@ -378,6 +378,20 @@ export const portfolioProjects: PortfolioProject[] = [
     bgImage: "/images/highlimit-wrc.jpg",
     bgAlt: "WRC Sardunya Rallisi toprak etap geçişi — Rafine TV High Limit programı",
     bgPosition: "center 55%",
+  },
+  {
+    id: "motorsport-tr",
+    tag: "2019 – 2021 · 2,5 Yıl",
+    title: "Motorsport.com Türkiye",
+    subtitle: "YouTube İçerik Üreticisi & Editör · Mart 2019 – 2021",
+    description:
+      "2,5 yıl boyunca Motorsport.com Türkiye YouTube kanalındaki tüm video içeriklerini tek başına üretti.",
+    accentColor: "#F87171",
+    href: "https://www.youtube.com/@motorsportcomtr",
+    span: 1,
+    bgImage: "/images/motorsport-tr.jpg",
+    bgAlt: "Red Bull Ring pistinde Formula 1 aracı — Motorsport.com Türkiye YouTube içerikleri",
+    bgPosition: "center center",
   },
 ];
 
@@ -443,9 +457,16 @@ export const broadcastHighlightsRow2: BroadcastHighlight[] = [
   },
   {
     platform: "Instagram · Diabolica",
-    title: "@dia8olica Güncel Motor Sporları Akışı",
-    subtitle: "Yarış günlerinden hızlı notlar, kısa videolar ve kurgular",
+    title: "Diabolica Motor Sporları Arşivi",
+    subtitle: "Yarış günlerinden notlar, kısa videolar ve kurgular",
     href: "https://www.instagram.com/dia8olica/",
+    accent: "red",
+  },
+  {
+    platform: "YouTube · Motorsport.com Türkiye",
+    title: "Motorsport.com Türkiye YouTube Arşivi",
+    subtitle: "2,5 yıl boyunca kanalın tüm video içerikleri tek başına üretildi",
+    href: "https://www.youtube.com/@motorsportcomtr",
     accent: "red",
   },
 ];
@@ -554,9 +575,9 @@ export const careerTimeline: CareerMilestone[] = [
   {
     year: "2026",
     month: "Mayıs",
-    title: "Rafine TV — High Limit Yorumcusu",
+    title: "Rafine TV — Motor Sporları Yorumcusu",
     description:
-      "Kubilay Vergili ile F1, MotoGP ve motor sporları analiz programı High Limit'in sunucu ve yorumculuğunu üstlendi. (Mayıs 2026 – Devam Ediyor)",
+      "Rafine TV çatısı altında Kubilay Vergili ile F1, MotoGP ve motor sporları analiz programı High Limit'in yorumculuğunu üstlendi. (Mayıs 2026 – Devam Ediyor)",
     accent: "#2563EB",
     size: "lg",
     category: "Yayıncılık",

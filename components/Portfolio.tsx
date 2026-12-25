@@ -44,44 +44,39 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Bento Row 3 (Socrates Dergi + High Limit + Metrics) */}
+        {/* Bento Row 3 (Socrates Dergi + High Limit + Motorsport.com Türkiye) */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {portfolioProjects.slice(3).map((project, idx) => (
             <ProjectCard key={project.id} project={project} index={idx + 4} />
           ))}
-
-          {/* Stats cell */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15, ease: EASE }}
-            viewport={{ once: true }}
-            className="rounded-2xl border border-white/10 bg-[#111111] p-8 flex flex-col justify-between min-h-[260px] md:col-span-2 lg:col-span-1"
-          >
-            <div>
-              <p className="eyebrow eyebrow-dark mb-6">2016 — 2026 Metrikler</p>
-              <div className="space-y-6">
-                <div>
-                  <div className="text-4xl font-extrabold text-white tracking-tight tabular-nums">
-                    89K+
-                  </div>
-                  <div className="text-[#A1A1AA] text-xs font-medium mt-1">
-                    Instagram &amp; X Toplam Takipçi
-                  </div>
-                </div>
-                <div className="h-px bg-white/10" />
-                <div>
-                  <div className="text-2xl font-extrabold text-[#60A5FA] tracking-tight tabular-nums">
-                    5+
-                  </div>
-                  <div className="text-[#A1A1AA] text-xs font-medium mt-1">
-                    TV, Podcast &amp; Dijital Yayın Platformu
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
+
+        {/* Metrics Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15, ease: EASE }}
+          viewport={{ once: true }}
+          className="mt-6 rounded-2xl border border-white/10 bg-[#111111] p-7 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center"
+        >
+          <p className="eyebrow eyebrow-dark">2016 — 2026 Metrikler</p>
+          <div>
+            <div className="text-3xl md:text-4xl font-extrabold text-white tracking-tight tabular-nums">
+              89K+
+            </div>
+            <div className="text-[#A1A1AA] text-xs font-medium mt-1">
+              Instagram &amp; X Toplam Takipçi
+            </div>
+          </div>
+          <div>
+            <div className="text-2xl md:text-3xl font-extrabold text-[#60A5FA] tracking-tight tabular-nums">
+              6+
+            </div>
+            <div className="text-[#A1A1AA] text-xs font-medium mt-1">
+              TV, Podcast &amp; Dijital Yayın Platformu
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -199,13 +194,17 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
             project.logoCircle ? "w-12 rounded-full" : project.id === "diabolica" ? "w-24 rounded-xl px-2.5" : "w-12 rounded-xl"
           } ${project.logoFullBleed ? "p-0" : "p-1.5"}`}
         >
-          <Image
-            src={project.logoSrc}
-            alt={`${project.title} logosu`}
-            width={project.id === "diabolica" ? 96 : 48}
-            height={48}
-            className={`${project.logoFullBleed ? "object-cover" : "object-contain"} w-full h-full`}
-          />
+          {project.logoSrc ? (
+            <Image
+              src={project.logoSrc}
+              alt={`${project.title} logosu`}
+              width={project.id === "diabolica" ? 96 : 48}
+              height={48}
+              className={`${project.logoFullBleed ? "object-cover" : "object-contain"} w-full h-full`}
+            />
+          ) : (
+            <span className="text-white font-black text-xs tracking-tighter">MS</span>
+          )}
         </div>
         <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-white transition-colors duration-200" />
       </div>
